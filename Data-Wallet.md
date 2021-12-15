@@ -3,25 +3,40 @@ ToDos:
 - [ ] PR mergen
 - [ ] Screenshots erstellen
 
-1. Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter https://enmeshed.eu/use finden Sie die Links zum Google Playstore bzw. dem Apple AppStore)
-2. Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf https://lenabi.serlo.org/data-wallet.
+<ol>
+<li> Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter https://enmeshed.eu/use finden Sie die Links zum Google Playstore bzw. dem Apple AppStore)
+<li> Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf https://lenabi.serlo.org/data-wallet.
 <p align="center">
   <img width="25%" alt="data wallet startseite" src="https://user-images.githubusercontent.com/45924645/146260549-ca656fc8-1849-44d8-af65-9774ba350dc1.png">
 </p>
 
-3. Unter Punkt 2 auf der Webseite klicken Sie auf "QR-Code". Es erscheint ein QR-Code.
+<li> Unter Punkt 2 auf der Webseite klicken Sie auf "QR-Code". Es erscheint ein QR-Code.
 <p align="center">
-  <img width="25%" alt="data wallet startseite" src="https://user-images.githubusercontent.com/45924645/146261865-b196e0f4-d829-499a-b038-1fad7484da49.png">
+  <img width="25%" alt="data wallet startseite mit qr code" src="https://user-images.githubusercontent.com/45924645/146261865-b196e0f4-d829-499a-b038-1fad7484da49.png">
 </p>
 
-4. Öffnen Sie die Enmeshed App auf Ihrem Smartphone, um den QR-Code zu scannen.
-5. Wenn Sie die App zum ersten Mal nutzen:
-     1. Klicken Sie auf "Code Scannen" und scannen Sie den QR-Code ein (ggf. muss Zugriff auf die Kamera gegeben werden)
-     2. Es erscheint eine Bestätigung, bei der Sie auf "Weiter" klicken.
-     3. Füllen Sie nun Ihr Profil aus (mindestens das Feld Nachname muss ausgefüllt sein)
-     4. Klicken Sie auf "Kontakt hinzufügen"
-     5. Die Verbindung zu Serlo wird bestätigt, nach ca. 1-2 Minuten sollten Sie eine Beispielnachricht von Serlo erhalten.
-6. Wenn Sie die App bereits benutzt haben:
-     1. Klicken Sie in Ihrem Profil in der Enmeshed App auf "Kontakt hinzufügen" und scannen den QR Code ein.
-     2. Zur Bestätigung klicken Sie auf "Kontakt hinzufügen"
-     3. Die Verbindung zu Serlo wird bestätigt und nach ca. 1-2 Minuten sollten Sie eine Beispielnachricht von Serlo erhalten.
+<li> Öffnen Sie die Enmeshed App auf Ihrem Smartphone, um den QR-Code zu scannen.
+<li> Wenn Sie die App zum ersten Mal nutzen:
+  <ol>
+    <li> Klicken Sie auf "Code Scannen" und scannen Sie den QR-Code ein (ggf. muss Zugriff auf die Kamera gegeben werden)
+<p align="center">
+  <img width="15%" alt="enmeshed erste benutzung" src="https://user-images.githubusercontent.com/45924645/146262845-af417734-7a94-4daa-911f-3c2a55b235fb.jpg">
+</p>
+    <li> Nachdem Sie den code gescannt haben, erscheint es eine Bestätigung, bei der Sie auf "Weiter" klicken.
+<p align="center">
+  <img width="15%" alt="enmeshed bestaetigung" src="https://user-images.githubusercontent.com/45924645/146263519-13e9ba73-af96-4472-abfd-e3b15d2683ed.jpg">
+</p>  
+    <li> Füllen Sie nun Ihr Profil aus (mindestens die Felder Vor- und Nachname müssen ausgefüllt sein)
+    <li> Klicken Sie auf "Kontakt hinzufügen"
+<p align="center">
+  <img width="15%" alt="enmeshed kontakt hinzufuegen" src="https://user-images.githubusercontent.com/45924645/146264904-73762867-0832-442f-8690-a508ab53c22a.jpg">
+</p>  
+    <li> Die Verbindung zu Serlo wird bestätigt, nach ca. 1-2 Minuten sollten Sie eine Beispielnachricht von Serlo erhalten.
+  </ol>
+<li> Wenn Sie die App bereits benutzt haben:
+  <ol>
+     <li> Klicken Sie in Ihrem Profil in der Enmeshed App auf "Kontakt hinzufügen" und scannen den QR Code ein.
+     <li> Zur Bestätigung klicken Sie auf "Kontakt hinzufügen"
+     <li> Die Verbindung zu Serlo wird bestätigt und nach ca. 1-2 Minuten sollten Sie eine Beispielnachricht von Serlo erhalten.
+  </ol>
+</ol>
