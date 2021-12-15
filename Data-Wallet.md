@@ -1,3 +1,8 @@
+ToDos:
+
+- [ ] PR mergen
+- [ ] Screenshots erstellen
+
 1. Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter https://enmeshed.eu/use finden Sie die Links zum Google Playstore bzw. dem Apple AppStore)
 2. Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf https://lenabi.serlo.org/data-wallet.
 3. Unter Punkt 2 auf der Webseite klicken Sie auf "QR-Code". Es erscheint ein QR-Code.
