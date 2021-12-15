@@ -4,8 +4,8 @@ ToDos:
 - [ ] Screenshots erstellen
 
 <ol>
-<li> Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter [https://enmeshed.eu/use](https://enmeshed.eu/use) finden Sie die Links zum Google Playstore bzw. dem Apple AppStore)
-<li> Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf https://lenabi.serlo.org/data-wallet.
+<li> Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter <a href="https://enmeshed.eu/use" target="_blank" rel="noopener">enmeshed.eu/use</a> finden Sie die Links zum Google Playstore bzw. dem Apple AppStore)
+<li> Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf <a href="https://enmeshed.eu/use" target="_blank" rel="noopener">https://lenabi.serlo.org/data-wallet</a>.
 <p align="center">
   <img width="25%" alt="data wallet startseite" src="https://user-images.githubusercontent.com/45924645/146260549-ca656fc8-1849-44d8-af65-9774ba350dc1.png">
 </p>
