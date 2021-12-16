@@ -31,7 +31,7 @@ Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwin
     2. `urn:oid:2.5.4.42` -> firstName
     3. `urn:oid:2.5.4.4` -> lastName
     4. `urn:oid:0.9.2342.19200300.100.1.3` -> email
-9. Um direkt auf DAAD-BIRD-Login-Seite weiterzuleiten, ohne den Zwischenschritt bei  Keycloak, kann man die [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
+9. Optional: Um direkt auf die DAAD-BIRD-Login-Seite weiterzuleiten (ohne dass eine Keycloak-Login Seite erscheint), kann man [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
 
 ## Weitere Hinweise
 
