@@ -1,6 +1,6 @@
-# SSO Konfiguration mit Keycloak <a name="sso"></a>
+Im Folgenden beschreiben wir unsere Implementierung unserer prototypen. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback mit anderen Projekten zu Best Practices in der Anbindung an BIRD. Der verlinkte Quellcode steht wie jeder Code von Serlo Education e.V. unter einer [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) Lizenz und kann gerne weiterverwendet werden.
 
-Über [lenabi.serlo.org/sso](https://lenabi.serlo.org/sso) kann unser Prototyp getestet werden. Im Folgenden beschreiben wir unsere Implementierung mit Keycloak. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback zum Thema Single Sign-On.
+# SSO Konfiguration mit Keycloak <a name="sso"></a>
 
 ## Deployment von Keycloak
 
@@ -48,3 +48,11 @@ Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwin
 4. Es lohnt sich, Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per `kubectl logs`) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
 
 # Data-Wallet <a name="data-wallet"></a>
+
+Zum Deployment des Connectors nutzen wir Terraform / Kubernetes. Die Konfigurationen dazu sind in den Dateien unter [infrastructure-modules-shared/enmeshed](https://github.com/serlo/infrastructure-modules-shared/tree/main/enmeshed) und in [infrastructure-env-staging/data-wallet.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/data-wallet.tf).
+* In der Datei [data-wallet.tsx](https://github.com/serlo/frontend/blob/lenabi/src/components/pages/data-wallet.tsx) befindet sich der Code für das Frontend.
+* Die Web-Hooks für den Connector sind in der Datei [enmeshed-middleware.ts](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/server/enmeshed-middleware.ts) implementiert.
+
+# Metadatenschnittstelle <a name="metadata-api"></a>
+
+Die Metadatenschnittstelle von BIRD generieren wir aus unserer prototypischen neuen Metadatenschnittstelle, welche unter [lenabi.serlo.org/metadata-api](https://lenabi.serlo.org/metadata-api) beschrieben ist. In dieser Dokumentation findet man auch Details zur Implementierung dieser GraphQL Schnittstelle. Der Quelltext für den Endpunkt, welches Metadaten im XML Format von BIRD zurückgibt, findet man in der Datei [bird-metadata-api.ts](https://github.com/serlo/serlo.org-cloudflare-worker/blob/main/src/lenabi/bird-metadata-api.ts).
