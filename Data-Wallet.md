@@ -19,7 +19,7 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
     auf Ihrem Browser.
     <p align="center">
       <img
-        width="25%"
+        width="80%"
         alt="data wallet startseite"
         src="https://user-images.githubusercontent.com/45924645/146260549-ca656fc8-1849-44d8-af65-9774ba350dc1.png"
       />
@@ -30,7 +30,7 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
     QR-Code.
     <p align="center">
       <img
-        width="25%"
+        width="80%"
         alt="data wallet startseite mit qr code"
         src="https://user-images.githubusercontent.com/45924645/146261865-b196e0f4-d829-499a-b038-1fad7484da49.png"
       />
@@ -48,7 +48,7 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         muss Zugriff auf die Kamera gegeben werden).
         <p align="center">
           <img
-            width="15%"
+            width="80%"
             alt="enmeshed erste benutzung"
             src="https://user-images.githubusercontent.com/45924645/146262845-af417734-7a94-4daa-911f-3c2a55b235fb.jpg"
           />
@@ -59,9 +59,9 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         Sie auf "Weiter" klicken.
         <p align="center">
           <img
-            width="15%"
+            width="80%"
             alt="enmeshed bestaetigung"
-            src="https://user-images.githubusercontent.com/45924645/146263519-13e9ba73-af96-4472-abfd-e3b15d2683ed.jpg"
+            src="https://user-images.githubusercontent.com/45924645/146263519-13e9ba73-af96-4472-abfd-e3b80d2683ed.jpg"
           />
         </p>
       </li>
@@ -73,7 +73,7 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         Klicken Sie auf "Kontakt hinzufügen".
         <p align="center">
           <img
-            width="15%"
+            width="80%"
             alt="enmeshed kontakt hinzufuegen"
             src="https://user-images.githubusercontent.com/45924645/146264904-73762867-0832-442f-8690-a508ab53c22a.jpg"
           />
