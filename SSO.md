@@ -4,13 +4,15 @@ Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet wer
 
 <ol>
   <li>
-    Öffnen Sie [lenabi.serlo.org/sso](https://lenabi.serlo.org/sso) in Ihrem
-    Browser und klicken Sie auf "Jetzt anmelden".
+    Öffnen Sie
+    <a href="https://lenabi.serlo.org/sso" target="_blank" rel="noopener"
+      >lenabi.serlo.org/sso</a
+    >
+    in Ihrem Browser und klicken Sie auf "Jetzt anmelden".
     <p align="center">
       <img width="80%" alt="SSO Seite" src="./images/sso/step1.jpg" />
     </p>
   </li>
-  <li></li>
   <li>
     Sie werden auf die Loginseite des DAAD-Portals weitergeleitet. Hier können
     Sie sich mit Ihrem bestehenden DAAD-Nutzerkonto anmelden oder ein neues
@@ -20,22 +22,32 @@ Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet wer
     </p>
   </li>
   <li>
-    Anschließend werden Sie wieder auf [lenabi.serlo.org/sso] weitergeleitet.
-    Sie sehen nun, dass Sie eingeloggt sind.
+    Anschließend werden Sie wieder auf
+    <a href="https://lenabi.serlo.org/sso" target="_blank" rel="noopener"
+      >lenabi.serlo.org/sso</a
+    >
+    weitergeleitet. Sie sehen nun, dass Sie eingeloggt sind.
     <p align="center">
       <img width="80%" alt="SSO Seite" src="./images/sso/step3.jpg" />
     </p>
   </li>
   <li>
-    Wenn Sie in einem anderen Browsertab auf [das
-    DAAD-Portal](https://www-myguide-de-dc.daad.com/) navigieren und auf
-    "Anmelden oder registrieren" klicken, müssen Sie kein Formular ausfüllen und
-    sind direkt eingeloggt.
+    Wenn Sie in einem anderen Browsertab auf das
+    <a href="https://www-myguide-de-dc.daad.com/" target="_blank" rel="noopener"
+      >DAAD-Portal</a
+    >
+    navigieren und auf "Anmelden oder registrieren" klicken, müssen Sie kein
+    Formular ausfüllen und sind direkt eingeloggt.
   </li>
   <li>
-    Wenn Sie sich im [DAAD-Portal](https://www-myguide-de-dc.daad.com/)
+    Wenn Sie sich im
+    <a href="https://www-myguide-de-dc.daad.com/" target="_blank" rel="noopener"
+      >DAAD-Portal</a
+    >
     ausloggen und wieder auf
-    [lenabi.serlo.org/sso](https://lenabi.serlo.org/sso) navigieren, sehen Sie,
-    dass Sie auch in Serlo ausgeloggt wurden.
+    <a href="https://lenabi.serlo.org/sso" target="_blank" rel="noopener"
+      >lenabi.serlo.org/sso</a
+    >
+    navigieren, sehen Sie, dass Sie auch in Serlo ausgeloggt wurden.
   </li>
 </ol>
