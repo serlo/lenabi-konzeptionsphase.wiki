@@ -1,14 +1,14 @@
-Im Folgenden beschreiben wir unsere Implementierung unserer prototypen. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback mit anderen Projekten zu Best Practices in der Anbindung an BIRD. Der verlinkte Quellcode in diesem Dokument steht im Übrigen unter einer [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) Lizenz und kann gerne weiterverwendet werden.
+Im Folgenden beschreiben wir die Implementierung unserer Prototypen. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback mit anderen Projekten zu Best Practices in der Anbindung an BIRD. Der verlinkte Quellcode in diesem Dokument steht im Übrigen unter einer [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) Lizenz und kann gerne weiterverwendet werden.
 
-# SSO Konfiguration mit Keycloak <a name="sso"></a>
+## SSO Konfiguration mit Keycloak <a name="sso"></a>
 
-## Deployment von Keycloak
+### Deployment von Keycloak
 
 Wir deployen Keycloak über einen Kubernetes Cluster (via Terraform). Die Konfigurationen dazu befinden sich in [infrastructure-modules-shared/keycloak](https://github.com/serlo/infrastructure-modules-shared/tree/main/keycloak) und [infrastructure-env-staging/auth.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/auth.tf).
 
 **Wichtig:** In der Version 15.0.x gibt es einen Bug, so dass die [Metadaten-XML für Service-Provider falsch generiert](https://issues.redhat.com/browse/KEYCLOAK-19388) wird. Mit der Version 14.0.0 konnten wir erfolgreich eine SAML Anbindung herstellen und diese Konfiguration bezieht sich nur auf diese Version. Für die Version 15.1.0, in der der Bug behoben ist, sind ggf. noch Einstellungen zum `AssertionConsumerService` Tag in den Metadaten notwendig. Wenn jemand in dieser Version eine erfolgreiche Anbindung hergestellt hat, freuen wir uns über einen Austausch (Ansprechperson [Stephan Kulla](https://github.com/kulla)).
 
-## Grundlegende Konfiguration von Keycloak
+### Grundlegende Konfiguration von Keycloak
 
 Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tutorials https://www.keycloak.org/getting-started/getting-started-kube und https://scalac.io/blog/user-authentication-keycloak-1 geholfen.
 
@@ -16,7 +16,7 @@ Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es 
 
 Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwindet die Erfolgsnachricht nach dem Login nach einiger Zeit, wenn Firefox oder Brave als Browser verwendet wird. Auch aus diesem Grund testen wir gerade eine Implementierung mit [next-auth](https://next-auth.js.org/), bei der dieser Bug nicht auftritt.
 
-## BIRD-DAAD als SAML Identity Provider (IdP) anlegen
+### BIRD-DAAD als SAML Identity Provider (IdP) anlegen
 
 1. Den neu angelegten Realm auswählen.
 2. Auf "Identity Providers" -> "Add provider…" -> "SAML v2.0" klicken.
@@ -40,19 +40,20 @@ Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwin
    - `urn:oid:0.9.2342.19200300.100.1.3` -> `email`
 9. Optional: Um direkt auf die DAAD-BIRD-Login-Seite weiterzuleiten (ohne dass eine Keycloak-Login Seite erscheint), kann man [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
 
-## Weitere Hinweise
+### Weitere Hinweise
 
 1. Über [samltest.id](https://samltest.id/) kann eine grundlegende SAML v2.0 Konfiguration gestested werden.
 2. Über [keycloak.org/app](https://www.keycloak.org/app/) kann die grundlegende Konfiguration eines Clients getestet werden.
 3. In den Tests haben wir die Browser Extension [SAML-tracer](https://github.com/SimpleSAMLphp/SAML-tracer/) verwendet.
 4. Es lohnt sich, Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per `kubectl logs`) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
 
-# Data-Wallet <a name="data-wallet"></a>
+## Data-Wallet <a name="data-wallet"></a>
 
 Zum Deployment des Connectors nutzen wir Terraform / Kubernetes. Die Konfigurationen dazu sind in den Dateien unter [infrastructure-modules-shared/enmeshed](https://github.com/serlo/infrastructure-modules-shared/tree/main/enmeshed) und in [infrastructure-env-staging/data-wallet.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/data-wallet.tf).
-* In der Datei [data-wallet.tsx](https://github.com/serlo/frontend/blob/lenabi/src/components/pages/data-wallet.tsx) befindet sich der Code für das Frontend.
-* Die Web-Hooks für den Connector sind in der Datei [enmeshed-middleware.ts](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/server/enmeshed-middleware.ts) implementiert.
 
-# Metadatenschnittstelle <a name="metadata-api"></a>
+- In der Datei [data-wallet.tsx](https://github.com/serlo/frontend/blob/lenabi/src/components/pages/data-wallet.tsx) befindet sich der Code für das Frontend.
+- Die Web-Hooks für den Connector sind in der Datei [enmeshed-middleware.ts](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/server/enmeshed-middleware.ts) implementiert.
+
+## Metadatenschnittstelle <a name="metadata-api"></a>
 
 Die Metadatenschnittstelle von BIRD generieren wir aus unserer prototypischen neuen Metadatenschnittstelle, welche unter [lenabi.serlo.org/metadata-api](https://lenabi.serlo.org/metadata-api) beschrieben ist. In dieser Dokumentation findet man auch Details zur Implementierung dieser GraphQL Schnittstelle. Der Quelltext für den Endpunkt, welches Metadaten im XML Format von BIRD zurückgibt, findet man in der Datei [bird-metadata-api.ts](https://github.com/serlo/serlo.org-cloudflare-worker/blob/main/src/lenabi/bird-metadata-api.ts).
