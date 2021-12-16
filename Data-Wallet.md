@@ -1,4 +1,4 @@
-Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werden kann.
+Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werden kann:
 
 <ol>
   <li>
