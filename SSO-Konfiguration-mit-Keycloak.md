@@ -1,9 +1,8 @@
-## Link zum Prototypen
+Über [lenabi.serlo.org/sso](https://lenabi.serlo.org/sso) kann unser Prototyp getestet werden. Im Folgenden beschreiben wir unsere Implementierung mit Keycloak. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback zum Thema Single Sign-On.
 
-Über https://lenabi.serlo.org/sso kann unser Prototyp getestet werden. Im Folgenden beschreiben wir unsere Implementierung mit Keycloak. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback zum Thema Single Sign-On.
-Deployment von Keycloak
+## Deployment von Keycloak
 
-Wir deployen Keycloak über ein Kubernetes Cluster (via Terraform). Die Konfigurationen dazu befinden sich in [infrastructure-modules-shared/keycloak](https://github.com/serlo/infrastructure-modules-shared/tree/main/keycloak) und [infrastructure-env-staging/auth.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/auth.tf).
+Wir deployen Keycloak über einen Kubernetes Cluster (via Terraform). Die Konfigurationen dazu befinden sich in [infrastructure-modules-shared/keycloak](https://github.com/serlo/infrastructure-modules-shared/tree/main/keycloak) und [infrastructure-env-staging/auth.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/auth.tf).
 
 **Wichtig:** In der Version 15.0.x gibt es einen Bug, so dass die [Metadaten-XML für Service-Provider falsch generiert](https://issues.redhat.com/browse/KEYCLOAK-19388) wird. Mit der Version 14.0.0 konnten wir erfolgreich eine SAML Anbindung herstellen und diese Konfiguration bezieht sich nur auf diese Version. Für die Version 15.1.0, in der der Bug behoben ist, sind ggf. noch Einstellungen zum `AssertionConsumerService` Tag in den Metadaten notwendig. Wenn jemand in dieser Version eine erfolgreiche Anbindung hergestellt hat, freuen wir uns über einen Austausch (Ansprechperson [Stephan Kulla](https://github.com/kulla)).
 
@@ -11,31 +10,37 @@ Wir deployen Keycloak über ein Kubernetes Cluster (via Terraform). Die Konfigur
 
 Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tutorials https://www.keycloak.org/getting-started/getting-started-kube und https://scalac.io/blog/user-authentication-keycloak-1 geholfen.
 
-Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser frontend. Hier benutzen wir die Bibliotheken [@react-keycloak/ssr](https://www.npmjs.com/package/@react-keycloak/ssr) und [keycloak-js](https://www.npmjs.com/package/keycloak-js) (siehe unsere prototypische Umsetzung in [single-sign-on.tsx](https://github.com/serlo/frontend/blob/338b2aa6497ee6ffc678ee36aa709e2653627ef0/src/components/pages/single-sign-on.tsx)). Für andere Programmiersprachen gibt es entsprechende Alternativen.
+Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser [Frontend](https://github.com/serlo/frontend). Hier benutzen wir die Bibliotheken [@react-keycloak/ssr](https://www.npmjs.com/package/@react-keycloak/ssr) und [keycloak-js](https://www.npmjs.com/package/keycloak-js) (siehe unsere prototypische Umsetzung in [single-sign-on.tsx](https://github.com/serlo/frontend/blob/338b2aa6497ee6ffc678ee36aa709e2653627ef0/src/components/pages/single-sign-on.tsx)). Für andere Programmiersprachen gibt es entsprechende Alternativen.
 
-Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwindet im Firefox die Erfolgsnachricht nach dem Login nach einiger Zeit. Auch aus diesem Grund testen wir gerade eine Implementierung mit https://next-auth.js.org/, bei der dieser Bug nicht auftritt.
+Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwindet im Firefox die Erfolgsnachricht nach dem Login nach einiger Zeit. Auch aus diesem Grund testen wir gerade eine Implementierung mit [next-auth](https://next-auth.js.org/), bei der dieser Bug nicht auftritt.
 
 ## BIRD-DAAD als SAML Identity Provider (IdP) anlegen
 
 1. Den neu angelegten Realm auswählen.
-2. Auf “Identity Providers” -> “Add provider …” -> “SAML v2.0” klicken.
+2. Auf "Identity Providers" -> "Add provider…" -> "SAML v2.0" klicken.
 3. Alias für den IdP eingeben (z.B. bird-saml).
-4. Unter Import from URL den Link https://saml-bird.daad.com/saml2/idp/metadata.php eingeben und auf Import drücken.
-5. Den Button Save klicken. Es erscheint eine Fehlermeldung, dass der Principal Type nicht Subject NameID sein darf. Hier Attribute [Name] auswählen und bei Principal Attribute `urn:oid:0.9.2342.19200300.100.1.1` eingeben und speichern.
-6. Bei Endpoints auf SAML 2.0 Service Provider Metadata klicken und angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation in Confluence).
+4. Unter "Import External IDP Config" -> "Import from URL" `https://saml-bird.daad.com/saml2/idp/metadata.php` eingeben und auf "Import" drücken.
+5. Den Button "Save" klicken. Es erscheint eine Fehlermeldung, dass der "Principal Type" nicht "Subject NameID" sein darf. Hierzu bei "Principal Type" "Attribute [Name]" auswählen, bei "Principal Attribute" `urn:oid:0.9.2342.19200300.100.1.1` eingeben und speichern.
+6. Unter "Endpoints" auf "SAML 2.0 Service Provider Metadata klicken" und die angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation in Confluence).
 7. Weitere manuelle SAML Konfiguration:
-   1. Validate Signature und Want AuthnRequests Signed muss auf ON gestellt sein.
-   2. Wir haben auch auf ON gestellt: “Allow Create”, “HTTP-POST Binding Response”, “HTTP-POST Binding for AuthnRequest”, “Want Assertions Signed”, “Want Assertions Encrypted”, “Sign Service Provider Metadata”.
-8. Im Reiter Mappers haben wir folgende Attribute Importer Mappers definiert:
-   1. `urn:oid:2.16.840.1.113730.3.1.241` -> username
-   2. `urn:oid:2.5.4.42` -> firstName
-   3. `urn:oid:2.5.4.4` -> lastName
-   4. `urn:oid:0.9.2342.19200300.100.1.3` -> email
+   1. "Validate Signature" und "Want AuthnRequests Signed" müssen auf "ON" gestellt sein.
+   2. Wir haben auch auf "ON" gestellt:
+      - "Allow Create"
+      - "HTTP-POST Binding Response"
+      - "HTTP-POST Binding for AuthnRequest"
+      - "Want Assertions Signed"
+      - "Want Assertions Encrypted"
+      - "Sign Service Provider Metadata"
+8. Im Reiter "Mappers" haben wir folgende Attribute Importer Mappers definiert:
+   - `urn:oid:2.16.840.1.113730.3.1.241` -> `username`
+   - `urn:oid:2.5.4.42` -> `firstName`
+   - `urn:oid:2.5.4.4` -> `lastName`
+   - `urn:oid:0.9.2342.19200300.100.1.3` -> `email`
 9. Optional: Um direkt auf die DAAD-BIRD-Login-Seite weiterzuleiten (ohne dass eine Keycloak-Login Seite erscheint), kann man [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
 
 ## Weitere Hinweise
 
-1. Über [samltest.id](https://samltest.id/) kann eine grundlegende SAML 2.0 Konfiguration gestested werden.
-2. Über https://www.keycloak.org/app/ kann die grundlegende Konfiguration eines Clients getestet werden.
-3. In den Tests haben wir die Browser Extension SAML-tracer genutzt.
-4. Es lohnt sich Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per kubectl logs) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
+1. Über [samltest.id](https://samltest.id/) kann eine grundlegende SAML v2.0 Konfiguration gestested werden.
+2. Über [keycloak.org/app](https://www.keycloak.org/app/) kann die grundlegende Konfiguration eines Clients getestet werden.
+3. In den Tests haben wir die Browser Extension [SAML-tracer](https://github.com/SimpleSAMLphp/SAML-tracer/) verwendet.
+4. Es lohnt sich, Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per `kubectl logs`) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
