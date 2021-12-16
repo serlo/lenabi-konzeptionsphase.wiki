@@ -5,7 +5,7 @@ Deployment von Keycloak
 
 Wir deployen Keycloak über ein Kubernetes Cluster (via Terraform). Die Konfigurationen dazu befinden sich in [infrastructure-modules-shared/keycloak](https://github.com/serlo/infrastructure-modules-shared/tree/main/keycloak) und [infrastructure-env-staging/auth.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/auth.tf).
 
-Wichtig: In der Version 15.0.x gibt es einen Bug, so dass die [Metadaten-XML für Service-Provider falsch generiert](https://issues.redhat.com/browse/KEYCLOAK-19388) wird. Mit der Version 14.0.0 konnten wir erfolgreich eine SAML Anbindung herstellen. Die Version 15.1.0, in der der Bug behoben ist und die seit dem 14. Dezember in der Docker-Registry zugänglich ist, werden wir testen.
+**Wichtig:** In der Version 15.0.x gibt es einen Bug, so dass die [Metadaten-XML für Service-Provider falsch generiert](https://issues.redhat.com/browse/KEYCLOAK-19388) wird. Mit der Version 14.0.0 konnten wir erfolgreich eine SAML Anbindung herstellen und diese Konfiguration bezieht sich nur auf diese Version. Für die Version 15.1.0, in der der Bug behoben ist, sind ggf. noch Einstellungen zum `AssertionConsumerService` Tag in den Metadaten notwendig. Wenn jemand in dieser Version eine erfolgreiche Anbindung hergestellt hat, freuen wir uns über einen Austausch (Ansprechperson [Stephan Kulla](https://github.com/kulla)).
 
 ## Grundlegende Konfiguration von Keycloak
 
