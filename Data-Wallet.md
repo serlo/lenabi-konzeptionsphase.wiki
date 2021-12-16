@@ -25,12 +25,12 @@ ToDos:
     <li> Nachdem Sie den code gescannt haben, erscheint es eine Bestätigung, bei der Sie auf "Weiter" klicken.
 <p align="center">
   <img width="15%" alt="enmeshed bestaetigung" src="https://user-images.githubusercontent.com/45924645/146263519-13e9ba73-af96-4472-abfd-e3b15d2683ed.jpg">
-</p>  
+</p>
     <li> Füllen Sie nun Ihr Profil aus (mindestens die Felder Vor- und Nachname müssen ausgefüllt sein)
     <li> Klicken Sie auf "Kontakt hinzufügen"
 <p align="center">
   <img width="15%" alt="enmeshed kontakt hinzufuegen" src="https://user-images.githubusercontent.com/45924645/146264904-73762867-0832-442f-8690-a508ab53c22a.jpg">
-</p>  
+</p>
     <li> Die Verbindung zu Serlo wird bestätigt, nach ca. 1-2 Minuten sollten Sie eine Beispielnachricht von Serlo erhalten.
   </ol>
 <li> Wenn Sie die App bereits benutzt haben:

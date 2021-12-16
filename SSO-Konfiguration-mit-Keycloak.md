@@ -9,7 +9,7 @@ Wir deployen Keycloak über ein Kubernetes Cluster (via Terraform). Die Konfigur
 
 ## Grundlegende Konfiguration von Keycloak
 
-Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tutorials https://www.keycloak.org/getting-started/getting-started-kube und https://scalac.io/blog/user-authentication-keycloak-1 geholfen. 
+Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tutorials https://www.keycloak.org/getting-started/getting-started-kube und https://scalac.io/blog/user-authentication-keycloak-1 geholfen.
 
 Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser frontend. Hier benutzen wir die Bibliotheken [@react-keycloak/ssr](https://www.npmjs.com/package/@react-keycloak/ssr) und [keycloak-js](https://www.npmjs.com/package/keycloak-js) (siehe unsere prototypische Umsetzung in [single-sign-on.tsx](https://github.com/serlo/frontend/blob/338b2aa6497ee6ffc678ee36aa709e2653627ef0/src/components/pages/single-sign-on.tsx)). Für andere Programmiersprachen gibt es entsprechende Alternativen.
 
@@ -24,13 +24,13 @@ Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwin
 5. Den Button Save klicken. Es erscheint eine Fehlermeldung, dass der Principal Type nicht Subject NameID sein darf. Hier Attribute [Name] auswählen und bei Principal Attribute `urn:oid:0.9.2342.19200300.100.1.1` eingeben und speichern.
 6. Bei Endpoints auf SAML 2.0 Service Provider Metadata klicken und angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation in Confluence).
 7. Weitere manuelle SAML Konfiguration:
-    1. Validate Signature und Want AuthnRequests Signed muss auf ON gestellt sein. 
-    2. Wir haben auch auf ON gestellt: “Allow Create”, “HTTP-POST Binding Response”, “HTTP-POST Binding for AuthnRequest”, “Want Assertions Signed”, “Want Assertions Encrypted”, “Sign Service Provider Metadata”.
+   1. Validate Signature und Want AuthnRequests Signed muss auf ON gestellt sein.
+   2. Wir haben auch auf ON gestellt: “Allow Create”, “HTTP-POST Binding Response”, “HTTP-POST Binding for AuthnRequest”, “Want Assertions Signed”, “Want Assertions Encrypted”, “Sign Service Provider Metadata”.
 8. Im Reiter Mappers haben wir folgende Attribute Importer Mappers definiert:
-    1. `urn:oid:2.16.840.1.113730.3.1.241` -> username
-    2. `urn:oid:2.5.4.42` -> firstName
-    3. `urn:oid:2.5.4.4` -> lastName
-    4. `urn:oid:0.9.2342.19200300.100.1.3` -> email
+   1. `urn:oid:2.16.840.1.113730.3.1.241` -> username
+   2. `urn:oid:2.5.4.42` -> firstName
+   3. `urn:oid:2.5.4.4` -> lastName
+   4. `urn:oid:0.9.2342.19200300.100.1.3` -> email
 9. Optional: Um direkt auf die DAAD-BIRD-Login-Seite weiterzuleiten (ohne dass eine Keycloak-Login Seite erscheint), kann man [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
 
 ## Weitere Hinweise
