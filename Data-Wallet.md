@@ -1,3 +1,5 @@
+Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werden kann.
+
 <ol>
   <li>
     Installieren Sie die Enmeshed App auf Ihrem Smartphone (unter
@@ -7,13 +9,14 @@
     finden Sie die Links zum Google Playstore bzw. dem Apple AppStore).
   </li>
   <li>
-    Gehen Sie nun mit Ihrem Laptop- oder PC-Browser auf
+    Öffnen Sie
     <a
       href="https://lenabi.serlo.org/data-wallet"
       target="_blank"
       rel="noopener"
       >lenabi.serlo.org/data-wallet</a
-    >.
+    >
+    auf Ihrem Browser.
     <p align="center">
       <img
         width="25%"
@@ -22,7 +25,6 @@
       />
     </p>
   </li>
-
   <li>
     Unter Punkt 2 auf der Webseite klicken Sie auf "QR-Code". Es erscheint ein
     QR-Code.
