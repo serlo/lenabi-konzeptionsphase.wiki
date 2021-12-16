@@ -57,13 +57,6 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
       <li>
         Nachdem Sie den Code gescannt haben, erscheint eine Bestätigung, bei der
         Sie auf "Weiter" klicken.
-        <p align="center">
-          <img
-            width="80%"
-            alt="enmeshed bestaetigung"
-            src="https://user-images.githubusercontent.com/45924645/146263519-13e9ba73-af96-4472-abfd-e3b80d2683ed.jpg"
-          />
-        </p>
       </li>
       <li>
         Füllen Sie nun Ihr Profil aus (mindestens die Felder Vor- und Nachname
