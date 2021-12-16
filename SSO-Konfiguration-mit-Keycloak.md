@@ -11,9 +11,9 @@ Wichtig: In der Version 15.0.x gibt es einen Bug, so dass die [Metadaten-XML fü
 
 Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tutorials https://www.keycloak.org/getting-started/getting-started-kube und https://scalac.io/blog/user-authentication-keycloak-1 geholfen. 
 
-Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser frontend. Hier benutzen wir die Bibliotheken @react-keycloak/ssr und keycloak-js (siehe unsere prototypische Umsetzung in single-sign-on.tsx). Für andere Programmiersprachen gibt es entsprechende Alternativen.
+Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser frontend. Hier benutzen wir die Bibliotheken [@react-keycloak/ssr](https://www.npmjs.com/package/@react-keycloak/ssr) und [keycloak-js](https://www.npmjs.com/package/keycloak-js) (siehe unsere prototypische Umsetzung in [single-sign-on.tsx](https://github.com/serlo/frontend/blob/338b2aa6497ee6ffc678ee36aa709e2653627ef0/src/components/pages/single-sign-on.tsx)). Für andere Programmiersprachen gibt es entsprechende Alternativen.
 
-Bug in keycloak-js im Firefox: Aus einem noch nicht geklärten Grund verschwindet im Firefox die Erfolgsnachricht nach dem Login nach einiger Zeit. Auch aus diesem Grund testen wir gerade eine Implementierung mit https://next-auth.js.org/, bei der dieser Bug nicht auftritt.
+Bug in `keycloak-js` im Firefox: Aus einem noch nicht geklärten Grund verschwindet im Firefox die Erfolgsnachricht nach dem Login nach einiger Zeit. Auch aus diesem Grund testen wir gerade eine Implementierung mit https://next-auth.js.org/, bei der dieser Bug nicht auftritt.
 
 ## BIRD-DAAD als SAML Identity Provider (IdP) anlegen
 
@@ -22,7 +22,7 @@ Bug in keycloak-js im Firefox: Aus einem noch nicht geklärten Grund verschwinde
 3. Alias für den IdP eingeben (z.B. bird-saml).
 4. Unter Import from URL den Link https://saml-bird.daad.com/saml2/idp/metadata.php eingeben und auf Import drücken.
 5. Den Button Save klicken. Es erscheint eine Fehlermeldung, dass der Principal Type nicht Subject NameID sein darf. Hier Attribute [Name] auswählen und bei Principal Attribute `urn:oid:0.9.2342.19200300.100.1.1` eingeben und speichern.
-6. Bei Endpoints auf SAML 2.0 Service Provider Metadata klicken und angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation).
+6. Bei Endpoints auf SAML 2.0 Service Provider Metadata klicken und angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation in Confluence).
 7. Weitere manuelle SAML Konfiguration:
     1. Validate Signature und Want AuthnRequests Signed muss auf ON gestellt sein. 
     2. Wir haben auch auf ON gestellt: “Allow Create”, “HTTP-POST Binding Response”, “HTTP-POST Binding for AuthnRequest”, “Want Assertions Signed”, “Want Assertions Encrypted”, “Sign Service Provider Metadata”.
@@ -34,7 +34,7 @@ Bug in keycloak-js im Firefox: Aus einem noch nicht geklärten Grund verschwinde
 
 ## Weitere Hinweise
 
-1. Über samltest.id kann eine grundlegende SAML 2.0 Konfiguration gestested werden.
+1. Über [samltest.id](https://samltest.id/) kann eine grundlegende SAML 2.0 Konfiguration gestested werden.
 2. Über https://www.keycloak.org/app/ kann die grundlegende Konfiguration eines Clients getestet werden.
 3. In den Tests haben wir die Browser Extension SAML-tracer genutzt.
-4. Es lohnt sich Keycloak in den DEBUG-Modus zu setzen. In den Logs (z.B. per kubectl logs) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions wie saml-assertation-example20211214.xml).
+4. Es lohnt sich Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per kubectl logs) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
