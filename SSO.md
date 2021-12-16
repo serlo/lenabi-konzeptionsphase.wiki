@@ -7,7 +7,7 @@ Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet wer
     Öffnen Sie [lenabi.serlo.org/sso](https://lenabi.serlo.org/sso) in Ihrem
     Browser und klicken Sie auf "Jetzt anmelden".
     <p align="center">
-      <img width="25%" alt="SSO Seite" src="./images/sso/step1.jpg" />
+      <img width="80%" alt="SSO Seite" src="./images/sso/step1.jpg" />
     </p>
   </li>
   <li></li>
@@ -16,14 +16,14 @@ Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet wer
     Sie sich mit Ihrem bestehenden DAAD-Nutzerkonto anmelden oder ein neues
     erstellen.
     <p align="center">
-      <img width="25%" alt="SSO Seite" src="./images/sso/step2.jpg" />
+      <img width="80%" alt="SSO Seite" src="./images/sso/step2.jpg" />
     </p>
   </li>
   <li>
     Anschließend werden Sie wieder auf [lenabi.serlo.org/sso] weitergeleitet.
     Sie sehen nun, dass Sie eingeloggt sind.
     <p align="center">
-      <img width="25%" alt="SSO Seite" src="./images/sso/step3.jpg" />
+      <img width="80%" alt="SSO Seite" src="./images/sso/step3.jpg" />
     </p>
   </li>
   <li>
