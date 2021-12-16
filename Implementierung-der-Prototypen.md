@@ -1,4 +1,4 @@
-Im Folgenden beschreiben wir die Implementierung unserer Prototypen. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback mit anderen Projekten zu Best Practices in der Anbindung an BIRD. Der verlinkte Quellcode in diesem Dokument steht im Übrigen unter einer [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) Lizenz und kann gerne weiterverwendet werden.
+Im Folgenden beschreiben wir die Implementierung unserer Prototypen. Wir hoffen, dass dies anderen Projekten hilft und wir freuen uns über Austausch / Feedback mit anderen Projekten zu Best Practices in der Anbindung an BIRD. Der verlinkte Quellcode in diesem Dokument steht im Übrigen unter einer [Apache-2.0 License](https://www.apache.org/licenses/LICENSE-2.0.html) Lizenz und kann gerne weiterverwendet werden.
 
 ## SSO Konfiguration mit Keycloak <a name="sso"></a>
 
