@@ -1,6 +1,6 @@
 Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet werden kann.
 
-**Wichtig**. Aus einem noch nicht geklärten Grund verschwindet die Login-Erfolgsnachricht nach kurzer Zeit, wenn Sie Firefox oder Brave als Browser benutzen. Auch aus diesem Grund testen wir gerade eine Alternativimplementierung mit einer anderen Bibliothek, bei der dieser Bug nicht auftritt.
+**Wichtig**. Wenn Sie Firefox oder Brave als Browser benutzen, schalten Sie die [Tracking Protection](https://praxistipps.chip.de/schutz-vor-aktivitaetenverfolgung-deaktivieren-so-gehts_105621) bei unserer Seite aus. So verschwindet die Login-Erfolgsnachricht nach kurzer Zeit nicht. Wir testen gerade eine Alternativimplementierung, bei der dieser Bug nicht auftritt.
 
 <ol>
   <li>
