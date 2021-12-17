@@ -89,6 +89,9 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         Die Verbindung zu Serlo wird bestätigt und nach ca. 1-2 Minuten sollten
         Sie eine Beispielnachricht von Serlo erhalten.
       </li>
+      <li>
+        Bestätigen Sie in der Beispielnachricht "Dein Lernstand" via "Daten Ändern" und "Daten Teilen", dass Sie Ihren Lernstand mit Serlo teilen möchten.
+      </li>
     </ol>
   </li>
 </ol>
