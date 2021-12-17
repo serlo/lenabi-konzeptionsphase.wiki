@@ -59,16 +59,12 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         Sie auf "Weiter" klicken.
       </li>
       <li>
-        Füllen Sie nun Ihr Profil aus (mindestens die Felder Vor- und Nachname
-        müssen ausgefüllt sein).
-      </li>
-      <li>
         Klicken Sie auf "Kontakt hinzufügen".
         <p align="center">
           <img
             width="80%"
             alt="enmeshed kontakt hinzufuegen"
-            src="https://user-images.githubusercontent.com/45924645/146264904-73762867-0832-442f-8690-a508ab53c22a.jpg"
+            src="./images/data-wallet/step5-3.jpg"
           />
         </p>
       </li>
@@ -76,9 +72,11 @@ Im Folgenden beschreiben wir, wie unserer Prototyp zum Data Wallet getestet werd
         Die Verbindung zu Serlo wird bestätigt, nach ca. 1-2 Minuten sollten Sie
         eine Beispielnachricht von Serlo erhalten.
       </li>
+      <li>
+        Bestätigen Sie in der Beispielnachricht "Dein Lernstand" via "Daten Ändern" und "Daten Teilen", dass Sie Ihren Lernstand mit Serlo teilen möchten.
+      </li>
     </ol>
   </li>
-
   <li>
     Wenn Sie die App bereits benutzt haben:
     <ol>
