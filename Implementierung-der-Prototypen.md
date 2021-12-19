@@ -46,6 +46,7 @@ Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es 
 2. Über [keycloak.org/app](https://www.keycloak.org/app/) kann die grundlegende Konfiguration eines Clients getestet werden.
 3. In den Tests haben wir die Browser Extension [SAML-tracer](https://github.com/SimpleSAMLphp/SAML-tracer/) verwendet.
 4. Es lohnt sich, Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per `kubectl logs`) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
+5. Keycloak ist im Übrigen nicht von [Log4Shell](https://en.wikipedia.org/wiki/Log4Shell) betroffen, siehe [keycloak-discussions#9078](https://github.com/keycloak/keycloak/discussions/9078). Im Docker-Container findet man zwar eine `log4j-api.jar`, diese [enthält aber nicht den betroffenen Code](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/). 
 
 ## Data-Wallet <a name="data-wallet"></a>
 
