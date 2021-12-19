@@ -14,7 +14,7 @@ Zunächst muss ein Realm und ein Client angelegt werden. Hier haben uns die Tuto
 
 Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es unser [Frontend](https://github.com/serlo/frontend). Hier benutzen wir die Bibliotheken [@react-keycloak/ssr](https://www.npmjs.com/package/@react-keycloak/ssr) und [keycloak-js](https://www.npmjs.com/package/keycloak-js) (siehe unsere prototypische Umsetzung in [single-sign-on.tsx](https://github.com/serlo/frontend/blob/338b2aa6497ee6ffc678ee36aa709e2653627ef0/src/components/pages/single-sign-on.tsx)). Für andere Programmiersprachen gibt es entsprechende Alternativen.
 
-**Wichig:** Um Probleme mit Cookies zu vermeiden, sollten der Client und Keycloak auf derselben Domain laufen (ggf. mit unterschiedlichen Subdomains). Bei uns läuft der Client auf lenabi.serlo-staging.dev und Keycloak auf keycloak.serlo-staging.dev.
+**Wichig:** Um Probleme mit Cookies zu vermeiden, sollten der Client und Keycloak auf derselben Domain laufen (ggf. mit unterschiedlichen Subdomains). Bei uns läuft der Client auf lenabi.serlo-staging.dev und Keycloak auf keycloak.serlo-staging.dev, siehe auch https://www.keycloak.org/docs/latest/securing_apps/#_modern_browsers.
 
 ### BIRD-DAAD als SAML Identity Provider (IdP) anlegen
 
