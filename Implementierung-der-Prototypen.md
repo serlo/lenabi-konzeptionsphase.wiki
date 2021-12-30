@@ -19,25 +19,26 @@ Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es 
 ### BIRD-DAAD als SAML Identity Provider (IdP) anlegen
 
 1. Den neu angelegten Realm auswählen.
-2. Auf "Identity Providers" -> "Add provider…" -> "SAML v2.0" klicken.
-3. Alias für den IdP eingeben (z.B. bird-saml).
-4. Unter "Import External IDP Config" -> "Import from URL" `https://saml-bird.daad.com/saml2/idp/metadata.php` eingeben und auf "Import" drücken.
-5. Den Button "Save" klicken. Es erscheint eine Fehlermeldung, dass der "Principal Type" nicht "Subject NameID" sein darf. Hierzu bei "Principal Type" "Attribute [Name]" auswählen, bei "Principal Attribute" `urn:oid:0.9.2342.19200300.100.1.1` eingeben und speichern.
-6. Unter "Endpoints" auf "SAML 2.0 Service Provider Metadata klicken" und die angegebene URL mit BIRD-Ansprechpersonen teilen (siehe Dokumentation in Confluence).
-7. Weitere manuelle SAML Konfiguration:
-   1. "Validate Signature" und "Want AuthnRequests Signed" müssen auf "ON" gestellt sein.
-   2. Wir haben auch auf "ON" gestellt:
-      - "Allow Create"
-      - "HTTP-POST Binding Response"
-      - "HTTP-POST Binding for AuthnRequest"
-      - "Want Assertions Signed"
-      - "Want Assertions Encrypted"
-      - "Sign Service Provider Metadata"
+2. Auf `Identity Providers` -> `Add provider…` -> `SAML v2.0` klicken.
+3. Alias für den IdP eingeben (z.B. `bird-saml`).
+4. Unter `Import External IDP Config` -> `Import from URL` die URL `https://saml-bird.daad.com/saml2/idp/metadata.php` eingeben und auf `Import` drücken.
+5. Den Button `Save` klicken.
+6. Unter `Endpoints` auf `SAML 2.0 Service Provider Metadata` klicken und die angegebene URL mit BIRD-Ansprechperson teilen (siehe Dokumentation in Confluence).
+7. Weitere manuelle SAML Konfigurationen:
+    - `Validate Signature` und `Want AuthnRequests Signed` müssen auf `ON` gestellt sein.
+    - Wir haben auch auf `ON` gestellt:
+        - `Allow Create*
+        - `HTTP-POST Binding Response`
+        - `HTTP-POST Binding for AuthnRequest`
+        - `Want Assertions Signed`
+        - `Want Assertions Encrypted`
+        - `Sign Service Provider Metadata`
+    - Als `Principal Type` sollte `Subject NameID` gewählt werden (`NameID Policy Format` ist `Persistent`). Bei dieser Wahl wird zur Identifikation eine "vom IdP für den SP und User eindeutige ID" genutzt (siehe Confluence-Dokumentation). Es ist aber auch möglich eine globale UUID zu nutzen (Attribut `urn:oid:0.9.2342.19200300.100.1.1`, siehe Confluence-Dokumentation). Hierfür muss `Principal Type` auf `Attribute [Name]` und `Principal Attribute` auf `urn:oid:0.9.2342.19200300.100.1.1` gesetzt werden. 
 8. Im Reiter "Mappers" haben wir folgende Attribute Importer Mappers definiert:
-   - `urn:oid:2.16.840.1.113730.3.1.241` -> `username`
-   - `urn:oid:2.5.4.42` -> `firstName`
-   - `urn:oid:2.5.4.4` -> `lastName`
-   - `urn:oid:0.9.2342.19200300.100.1.3` -> `email`
+    - `urn:oid:2.16.840.1.113730.3.1.241` -> `username`
+    - `urn:oid:2.5.4.42` -> `firstName`
+    - `urn:oid:2.5.4.4` -> `lastName`
+    - `urn:oid:0.9.2342.19200300.100.1.3` -> `email`
 9. Optional: Um direkt auf die DAAD-BIRD-Login-Seite weiterzuleiten (ohne dass eine Keycloak-Login Seite erscheint), kann man [folgende Einstellung](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/identity-broker/default-provider.html) vornehmen.
 
 ### Weitere Hinweise
@@ -46,7 +47,8 @@ Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es 
 2. Über [keycloak.org/app](https://www.keycloak.org/app/) kann die grundlegende Konfiguration eines Clients getestet werden.
 3. In den Tests haben wir die Browser Extension [SAML-tracer](https://github.com/SimpleSAMLphp/SAML-tracer/) verwendet.
 4. Es lohnt sich, Keycloak [in den DEBUG-Modus zu setzen](https://stackoverflow.com/a/63379030). In den Logs (z.B. per `kubectl logs`) findet man ausführliche Informationen zum SAML Vorgang (wie z.B. die entschlüsselten SAML Assertions).
-5. Keycloak ist im Übrigen nicht von [Log4Shell](https://en.wikipedia.org/wiki/Log4Shell) betroffen, siehe [keycloak-discussions#9078](https://github.com/keycloak/keycloak/discussions/9078). Im Docker-Container findet man zwar eine `log4j-api.jar`, diese [enthält aber nicht den betroffenen Code](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/). 
+5. Keycloak ist im Übrigen nicht von [Log4Shell](https://en.wikipedia.org/wiki/Log4Shell) betroffen, siehe [keycloak-discussions#9078](https://github.com/keycloak/keycloak/discussions/9078). Im Docker-Container findet man zwar eine `log4j-api.jar`, diese [enthält aber nicht den betroffenen Code](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/).
+6. Die Identifizierung seitens des IdP wurde von E-Mail auf eine eindeutige ID umgestellt (siehe Änderungen in der Confluence-Dokumentation). Bei Neuanmeldungen nach der Umstellung erscheint dementsprechend eine Fehlermeldung, dass ein Account mit der entsprechenden E-Mail bereits existiert (weil sich die ID seitens IdP geändert hat, geht Keycloak davon aus, dass der User neu sei). Hier ist der Workaround den entsprechenden Account unter dem Reiter `Users` zu löschen. 
 
 ## Data-Wallet <a name="data-wallet"></a>
 
