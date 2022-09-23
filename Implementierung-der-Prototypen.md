@@ -54,9 +54,9 @@ Der Client ist die Applikation, die sich mit Keycloak verbindet. Bei uns ist es 
 
 Zum Deployment des Connectors nutzen wir Terraform / Kubernetes. Die Konfigurationen dazu sind in den Dateien unter [infrastructure-modules-shared/enmeshed](https://github.com/serlo/infrastructure-modules-shared/tree/main/enmeshed) und in [infrastructure-env-staging/data-wallet.tf](https://github.com/serlo/infrastructure-env-staging/blob/main/data-wallet.tf).
 
-- In der Datei [data-wallet.tsx](https://github.com/serlo/frontend/blob/lenabi/src/components/pages/data-wallet.tsx) befindet sich der Code für das Frontend.
-- Die Web-Hooks für den Connector sind in der Datei [enmeshed-middleware.ts](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/server/enmeshed-middleware.ts) implementiert.
+- In der Datei [data-wallet.tsx](https://github.com/serlo/frontend/blob/6cf98b409922428e34bb376e1a14e9b7d2703581/src/components/pages/data-wallet.tsx) befindet sich der Code für das Frontend.
+- Die Web-Hooks für den Connector sind in der Datei [enmeshed-middleware.ts](https://github.com/serlo/api.serlo.org/blob/616f3f0a5456afb2b17903f89a9c1dc7fd4bb9f2/packages/server/src/internals/server/enmeshed-middleware.ts) implementiert.
 
 ## Metadatenschnittstelle <a name="metadata-api"></a>
 
-Die Metadatenschnittstelle von BIRD generieren wir aus unserer prototypischen neuen Metadatenschnittstelle, welche unter [lenabi.serlo.org/metadata-api](https://lenabi.serlo.org/metadata-api) beschrieben ist. In dieser Dokumentation findet man auch Details zur Implementierung dieser GraphQL Schnittstelle. Der Quelltext für den Endpunkt, welches Metadaten im XML Format von BIRD zurückgibt, findet man in der Datei [bird-metadata-api.ts](https://github.com/serlo/serlo.org-cloudflare-worker/blob/main/src/lenabi/bird-metadata-api.ts).
+Die Metadatenschnittstelle von BIRD generieren wir aus unserer prototypischen neuen Metadatenschnittstelle, welche unter [lenabi.serlo.org/metadata-api](https://lenabi.serlo.org/metadata-api) beschrieben ist. In dieser Dokumentation findet man auch Details zur Implementierung dieser GraphQL Schnittstelle. Der Quelltext für den Endpunkt, welches Metadaten im XML Format von BIRD zurückgibt, findet man in der Datei [bird-metadata-api.ts](https://github.com/serlo/serlo.org-cloudflare-worker/blob/03c314b85ec578016aa1cd53926401b93072adf8/src/lenabi/bird-metadata-api.ts).
